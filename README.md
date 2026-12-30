@@ -1,49 +1,49 @@
 # accomio
 
-**accomio** je webová aplikácia na vyhľadávanie a rezerváciu ubytovania. Návštevník môže vyhľadať hotely podľa miesta, termínu a počtu osôb, prezerať ich izby, vytvoriť rezerváciu a po prihlásení spravovať svoj účet a rezervácie.
+**accomio** is a web application for searching and booking accommodation. Visitors can search for hotels by location, dates, and number of guests, browse rooms, make a reservation, and manage their account and bookings after signing in.
 
-Projekt vznikol ako autorský projekt v programe DofE v rokoch 2024 až 2025. Hotely a údaje zobrazené v aplikácii sú fiktívne.
+The project was created as a personal project for the Duke of Edinburgh's International Award (DofE) program in 2024-2025. The hotels and information shown in the application are fictional.
 
-## Funkcie
+## Features
 
-- vyhľadávanie ubytovania podľa lokality, dátumu a počtu hostí,
-- prehliadanie detailov hotelov a dostupných izieb,
-- vytváranie rezervácií a ich prehľad v používateľskom účte,
-- registrácia, prihlásenie a úprava údajov účtu,
-- recenzie a sekcia pre hotelových partnerov,
-- používateľské rozhranie v slovenčine, angličtine a nemčine.
+- Search for accommodation by location, dates, and number of guests.
+- Browse hotel details and available rooms.
+- Create bookings and view them in a user account.
+- Register, sign in, and update account details.
+- Browse reviews and a section for hotel partners.
+- User interface available in Slovak, English, and German.
 
-## Použité technológie
+## Technology
 
-- PHP,
-- MySQL cez rozšírenie `mysqli`,
-- HTML, CSS a JavaScript,
-- Apache pravidlá pre adresy bez prípony `.php` v súbore `.htaccess`.
+- PHP
+- MySQL with the `mysqli` extension
+- HTML, CSS, and JavaScript
+- Apache URL rewriting for extensionless URLs, configured in `.htaccess`
 
-Projekt nemá Composer ani Node.js manifest a neobsahuje automatizovaný testovací balík.
+The project has no Composer or Node.js manifest and does not include an automated test suite.
 
-## Štruktúra repozitára
+## Repository structure
 
-- `index.php` – úvodná stránka a zoznam hotelov,
-- `search.php`, `search-hotel.php` – vyhľadávanie hotelov a izieb,
-- `reservation.php` – proces rezervácie,
-- `login.php`, `user.php`, `scripts/logout.php` – prihlásenie a správa účtu,
-- `reviews.php`, `admin.php`, `partners.php` – recenzie, administrácia a partneri,
-- `about.php`, `help.php`, `contact.php`, `terms.php`, `privacy.php` – informačné stránky,
-- `styles/` – štýly, ikony, jazykové obrázky a obrázky hotelov,
-- `scripts/basic.js` – skripty používateľského rozhrania,
-- `.htaccess` – prepisovanie adries na PHP stránky.
+- `index.php` - home page and hotel listings
+- `search.php`, `search-hotel.php` - hotel and room search
+- `reservation.php` - booking flow
+- `login.php`, `user.php`, `scripts/logout.php` - sign-in and account management
+- `reviews.php`, `admin.php`, `partners.php` - reviews, administration, and partners
+- `about.php`, `help.php`, `contact.php`, `terms.php`, `privacy.php` - information pages
+- `styles/` - stylesheets, icons, language images, and hotel images
+- `scripts/basic.js` - user interface scripts
+- `.htaccess` - URL rewriting rules
 
-## Lokálne spustenie
+## Running locally
 
-1. Nainštalujte lokálny webový server s PHP a MySQL (napríklad XAMPP). PHP musí mať povolené rozšírenie `mysqli`; Apache musí podporovať `.htaccess` a mať zapnuté prepisovanie adries (`mod_rewrite`).
-2. Umiestnite repozitár do priečinka `accomio` pod koreňom dokumentov Apache, napríklad `htdocs/accomio`. Niektoré nastavenia ciest v `.htaccess` predpokladajú túto adresu.
-3. Vytvorte MySQL databázu s názvom `accomio` a zabezpečte potrebné tabuľky a dáta.
-4. Nastavte prihlasovacie údaje do databázy v PHP stránkach. Aktuálne sú v zdrojových súboroch nastavené lokálne predvolené údaje `localhost` / `root` / prázdne heslo; nepoužívajte ich na verejnom serveri.
-5. Spustite Apache a MySQL a otvorte `http://localhost/accomio/`.
+1. Install a local web server with PHP and MySQL (for example, XAMPP). PHP must have the `mysqli` extension enabled; Apache must support `.htaccess` and have URL rewriting (`mod_rewrite`) enabled.
+2. Place the repository in a directory named `accomio` under Apache's document root, for example `htdocs/accomio`. Some paths in `.htaccess` assume this location.
+3. Create a MySQL database named `accomio` and provide the required tables and data.
+4. Configure the database credentials in the PHP pages. The source files currently use local defaults (`localhost` / `root` / an empty password); do not use these settings on a public server.
+5. Start Apache and MySQL, then open `http://localhost/accomio/`.
 
-**Poznámka k databáze:** Repozitár neobsahuje SQL export, migrácie ani vzorové dáta. Samotné vytvorenie databázy preto nestačí na spustenie aplikácie; schému a obsah tabuliek treba dodať osobitne. Zdrojový kód používa napríklad tabuľky `hotels_info`, `hotels_rooms`, `bookings`, `customers`, `hotels_reviews` a `translations`.
+**Database note:** This repository does not include a SQL export, migrations, or sample data. Creating the database alone is not enough to run the application; the schema and table contents must be provided separately. The source code uses tables such as `hotels_info`, `hotels_rooms`, `bookings`, `customers`, `hotels_reviews`, and `translations`.
 
-## Licencia
+## License
 
-Zdrojový kód a súbory sú vlastníctvom držiteľa autorských práv. Použitie, kopírovanie alebo úprava nie sú povolené bez predchádzajúceho písomného súhlasu. Podrobnosti sú v súbore [`LICENSE`](LICENSE).
+The source code and files are the property of the copyright holder. Use, copying, or modification is not permitted without prior written consent. See [`LICENSE`](LICENSE) for details.
